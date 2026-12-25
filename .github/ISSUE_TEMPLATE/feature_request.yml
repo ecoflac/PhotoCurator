@@ -1,23 +1,30 @@
-name: Funktionsvorschlag
-description: Eine Verbesserung oder neue Funktion vorschlagen
-title: "[Vorschlag]: "
+name: Feature request
+description: Propose a user-facing improvement or capability
+title: "[Feature]: "
 labels: [enhancement]
 body:
   - type: textarea
     id: problem
     attributes:
-      label: Welches Problem soll gelöst werden?
+      label: What user problem should this solve?
     validations:
       required: true
   - type: textarea
     id: solution
     attributes:
-      label: Gewünschtes Verhalten
+      label: What behavior do you propose?
+    validations:
+      required: true
+  - type: textarea
+    id: privacy
+    attributes:
+      label: Privacy and safety considerations
+      description: Explain local processing, permissions, and whether Photos data changes are involved.
     validations:
       required: true
   - type: checkboxes
     id: principles
     attributes:
-      label: Projektprinzipien
+      label: Project principles
       options:
-        - label: Der Vorschlag benötigt keine Cloud-Analyse und löst keine automatische Löschung aus.
+        - label: This proposal does not require cloud analysis or automatic deletion.
