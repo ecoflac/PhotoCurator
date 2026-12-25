@@ -1,29 +1,38 @@
-name: Fehler melden
-description: Einen reproduzierbaren Fehler melden
-title: "[Fehler]: "
+name: Bug report
+description: Report a reproducible problem
+title: "[Bug]: "
 labels: [bug]
 body:
   - type: textarea
     id: summary
     attributes:
-      label: Was ist passiert?
-      description: Bitte keine privaten Fotos oder Mediathekdateien anhängen.
+      label: What happened?
+      description: Do not attach private photos, thumbnails, or Photos library files.
     validations:
       required: true
   - type: textarea
     id: reproduce
     attributes:
-      label: Schritte zur Reproduktion
+      label: Steps to reproduce
       placeholder: "1. ..."
     validations:
       required: true
   - type: input
     id: version
     attributes:
-      label: PhotoCurator-Version oder Commit
+      label: PhotoCurator version or commit
     validations:
       required: true
   - type: textarea
     id: environment
     attributes:
-      label: macOS- und Swift-Version
+      label: macOS and Swift versions
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant logs
+      description: Remove filenames, asset identifiers, location data, and other personal information first.

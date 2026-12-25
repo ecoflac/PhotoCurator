@@ -1,15 +1,26 @@
-# Sicherheitsrichtlinie
+# Security policy
 
-## Unterstützte Versionen
+## Supported versions
 
-Während der frühen Entwicklung wird nur der aktuelle Entwicklungsstand unterstützt.
+During pre-release development, the `develop` branch is the active development target. The latest release on `main` is supported once releases are published. There are no released versions yet.
 
-## Meldung einer Schwachstelle
+## Report a vulnerability privately
 
-Bitte veröffentliche ausnutzbare Sicherheitsdetails nicht in einem öffentlichen Issue. Nutze GitHub Private Vulnerability Reporting, sofern für das Repository aktiviert. Wenn es nicht verfügbar ist, kontaktiere die Maintainer über einen vertraulichen Kanal, der im GitHub-Profil des Projekts veröffentlicht wird. Sende keine privaten Fotos oder Mediathekdateien.
+Do not publish exploitable details, private photos, library files, or personal metadata in a public issue or pull request.
 
-Bitte beschreibe betroffene Version/Commit, Voraussetzungen, mögliche Auswirkungen und eine sichere Reproduktion mit synthetischen Beispieldaten. Wir bestätigen den Eingang und koordinieren eine verantwortungsvolle Veröffentlichung.
+1. Use GitHub Private Vulnerability Reporting for this repository if it is enabled.
+2. If private reporting is unavailable, contact a maintainer through the contact information on the GitHub profile. Do not include actual photo-library data.
+3. Include the affected commit or version, impact, prerequisites, and a safe reproduction using synthetic data.
 
-## Sicherheitsziele
+Maintainers will acknowledge the report, assess impact, coordinate a fix, and agree on a disclosure timeline with the reporter. Please avoid public disclosure until a fix or coordinated disclosure date is agreed.
 
-PhotoCurator verarbeitet Bilddaten lokal. Analysecode darf keine Schreib- oder Löschoperationen ausführen. Änderungen an Apple Fotos müssen über unterstützte APIs, least-privilege Berechtigungen und ausdrückliche Nutzerbestätigung erfolgen. Sicherheitsrelevante Änderungen brauchen Tests und menschliches Review.
+## Security design goals
+
+- Analyze locally and avoid network transmission of user content.
+- Use public Photos APIs and least-privilege authorization.
+- Keep scanning read-only and separate from any future Photos write adapter.
+- Require explicit human confirmation for each destructive operation.
+- Do not put image content, sensitive metadata, credentials, or full asset identifiers in logs or crash reports.
+- Use synthetic fixtures for security tests and reproductions.
+
+For architectural details, see the threat model in `docs/ARCHITECTURE.md`.

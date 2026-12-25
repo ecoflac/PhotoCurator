@@ -1,17 +1,26 @@
-## Änderung
+## Summary
 
-Beschreibe Problem und Lösung.
+Describe the problem and the change.
 
-## Prüfung
+## Scope and design
 
-- [ ] `swift test` ausgeführt (Ergebnis unten angeben)
-- [ ] Tests ergänzt oder begründet, warum keine nötig waren
-- [ ] Dokumentation aktualisiert
-- [ ] Keine automatische Löschung oder nicht unterstützten Photos-Zugriffe hinzugefügt
+- What changed?
+- Which architecture or product boundary is affected?
+- Link the related issue or decision.
 
-## KI-Unterstützung
+## Validation
 
-KI-generierte oder wesentlich KI-unterstützte Beiträge transparent beschreiben (Werkzeug und Umfang).
+- [ ] `swift build` completed successfully (include result below)
+- [ ] `swift test` completed successfully (include result below)
+- [ ] Tests use synthetic data or mocks only
+- [ ] Documentation is updated
+- [ ] No analysis path can mutate Photos
+- [ ] No private media, metadata, credentials, or secrets are included
 
-## Einschränkungen / Review-Hinweise
+Validation details and any unavailable checks:
 
+## AI assistance
+
+Disclose material AI assistance, name the tool, and summarize its scope.
+
+## Reviewer notes and known limitations

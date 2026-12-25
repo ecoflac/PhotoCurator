@@ -1,40 +1,66 @@
 # PhotoCurator
 
-Native macOS-Anwendung zum lokalen, nachvollziehbaren Aufräumen großer Fotomediatheken. PhotoCurator soll unscharfe Bilder, exakte Duplikate, ähnliche Serien und Screenshots finden und sichere Review-Vorschläge machen. Es löscht niemals automatisch.
+[![macOS CI](https://github.com/ecoflac/PhotoCurator/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/ecoflac/PhotoCurator/actions/workflows/ci.yml)
 
-## Architektur
+PhotoCurator is a native macOS app for reviewing large photo libraries. Its long-term goal is to find blurry images, exact duplicates, similar shots and bursts, screenshots, and other candidates for cleanup. It will recommend actions for a person to review; it will never delete automatically.
 
-Die Architektur trennt SwiftUI-Oberfläche, Anwendungsfälle, Analyse, Persistenz und Photos-Schreibaktionen. Bildanalyse läuft lokal mit Apple Frameworks. Nur ausdrücklich bestätigte Aktionen dürfen später Änderungen an der Mediathek anfordern. Details und offene Entscheidungen stehen in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+Photo analysis is designed to run on the Mac using Apple frameworks. The app is currently an early foundation: it displays a SwiftUI dashboard and does not access or modify Apple Photos libraries.
 
-## Entwicklungsstatus
+## Project principles
 
-Dieses Repository enthält ein minimales SwiftUI-Dashboard und die Projektgrundlage. Es greift noch nicht auf Apple Fotos zu und verändert keine Fotodaten.
+- Keep image analysis local. Do not upload images, thumbnails, metadata, or derived features.
+- Use only public, supported Apple APIs for Apple Photos access.
+- Keep read-only analysis separate from write operations.
+- Require a specific, informed human confirmation for every future destructive action.
+- Prefer explainable findings with confidence and algorithm-version information over opaque scores.
+- Test with synthetic fixtures and mocks, never with a contributor's real photo library.
+- Welcome contributions from people and AI agents. Disclose material AI assistance in pull requests.
 
-## Voraussetzungen und Start
+## Get started
 
-- macOS 14 oder neuer
-- Swift 6 / Swift Package Manager
+### Requirements
+
+- macOS 14 or newer
+- Swift 6 and Swift Package Manager
+- A full Xcode installation is recommended for the same SwiftUI and XCTest toolchain used by CI
+
+### Build and launch
 
 ```sh
+swift build
 swift run
 ```
 
-Tests ausführen:
+### Run tests
 
 ```sh
 swift test
 ```
 
-Für Xcode-spezifische Funktionen, Simulator, Signierung und Release-Bundles wird eine vollständige Xcode-Installation benötigt. GitHub Actions verwendet macOS und Xcode.
+The app is currently a Swift Package executable. Packaging, signing, notarization, sandbox entitlements, and App Store distribution have not been implemented.
 
-## Datenschutz und Sicherheit
+## Documentation map
 
-Analyse ist lokal geplant. Es gibt keine automatische Löschung. Sicherheitsprobleme bitte vertraulich gemäß [SECURITY.md](SECURITY.md) melden.
+- [Product definition and roadmap](docs/PRODUCT.md)
+- [Architecture and data flow](docs/ARCHITECTURE.md)
+- [Development setup and workflow](docs/DEVELOPMENT.md)
+- [Agent instructions](AGENTS.md)
+- [Contribution guide](CONTRIBUTING.md)
+- [Security reporting](SECURITY.md)
 
-## Mitwirken
+Start with `AGENTS.md` when working in this repository. It points to the required reading order and project invariants.
 
-Beiträge von Menschen und KI-Agenten sind willkommen. Lies [CONTRIBUTING.md](CONTRIBUTING.md) und [AGENTS.md](AGENTS.md). Pull Requests benötigen Tests und menschliches Review; KI-Unterstützung muss offengelegt werden.
+## Branch and review policy
 
-## Lizenz
+- `main` is the release-ready branch.
+- `develop` is the integration branch for the next release.
+- Create short-lived branches from `develop` and open pull requests back to `develop`.
+- Release pull requests merge `develop` into `main` after CI passes and a human reviews the changes.
+- Direct pushes to `main` and `develop` should be disabled with GitHub branch protection/rulesets once repository administration is configured.
+- Every pull request requires passing build and test checks plus human review.
 
-GPL-3.0-or-later. Siehe [LICENSE](LICENSE).
+The current branch and repository settings are described in [Development workflow](docs/DEVELOPMENT.md). Branch protection may require an administrator to enable it in GitHub settings.
+
+## License
+
+PhotoCurator is licensed under [GNU GPL-3.0-or-later](LICENSE).

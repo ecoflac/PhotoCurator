@@ -59,7 +59,7 @@ struct DashboardView: View {
             }
 
             Spacer()
-            Label("Lokale Verarbeitung", systemImage: "lock.shield")
+            Label("On-device processing", systemImage: "lock.shield")
                 .font(.caption)
                 .foregroundStyle(.secondary)
                 .padding(.horizontal, 12)
@@ -75,16 +75,16 @@ struct DashboardView: View {
             VStack(alignment: .leading, spacing: 5) {
                 Text(title)
                     .font(.largeTitle.bold())
-                Text("Deine Fotomediathek, klarer organisiert.")
+                Text("A clearer view of your photo library.")
                     .foregroundStyle(.secondary)
             }
             Spacer()
             Button {} label: {
-                Label("Mediathek verbinden", systemImage: "photo.badge.plus")
+                Label("Connect library", systemImage: "photo.badge.plus")
             }
             .buttonStyle(.borderedProminent)
             .disabled(true)
-            .help("Der Zugriff auf Apple Fotos wird in einer späteren Version ergänzt.")
+            .help("Apple Photos access will be added in a future version.")
         }
     }
 
@@ -96,13 +96,13 @@ struct DashboardView: View {
                 .frame(width: 92, height: 92)
                 .background(.white.opacity(0.15), in: RoundedRectangle(cornerRadius: 22))
             VStack(alignment: .leading, spacing: 10) {
-                Text("Bereit für einen frischen Überblick?")
+                Text("Ready for a fresh overview?")
                     .font(.title2.bold())
-                Text("Verbinde später deine Apple-Fotomediathek, um unscharfe Aufnahmen, Duplikate und Screenshots zu finden.")
+                Text("Connect your Apple Photos library in a future version to find blurry shots, duplicates, and screenshots.")
                     .font(.body)
                     .foregroundStyle(.white.opacity(0.82))
                     .fixedSize(horizontal: false, vertical: true)
-                Text("Noch keine Mediathek verbunden")
+                Text("No library connected")
                     .font(.caption.weight(.medium))
                     .padding(.horizontal, 10)
                     .padding(.vertical, 6)
@@ -117,19 +117,19 @@ struct DashboardView: View {
 
     private var featureGrid: some View {
         VStack(alignment: .leading, spacing: 16) {
-            Text("Was PhotoCurator für dich vorbereitet")
+            Text("What PhotoCurator will help you review")
                 .font(.title3.bold())
             LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 14) {
-                FeatureCard(title: "Unscharfe Fotos", detail: "Bewegungsunschärfe und Fokusprobleme erkennen", icon: "viewfinder", tint: .orange)
-                FeatureCard(title: "Duplikate", detail: "Exakte Kopien und ähnliche Aufnahmen gruppieren", icon: "square.on.square", tint: .indigo)
-                FeatureCard(title: "Beste Aufnahme", detail: "Starke Bilder innerhalb einer Serie hervorheben", icon: "star", tint: .yellow)
-                FeatureCard(title: "Screenshots", detail: "Screenshots und weitere Kategorien sortieren", icon: "rectangle.dashed", tint: .mint)
+                FeatureCard(title: "Blurry photos", detail: "Spot motion blur and focus issues", icon: "viewfinder", tint: .orange)
+                FeatureCard(title: "Duplicates", detail: "Group exact copies and similar shots", icon: "square.on.square", tint: .indigo)
+                FeatureCard(title: "Best shot", detail: "Highlight strong photos within a group", icon: "star", tint: .yellow)
+                FeatureCard(title: "Screenshots", detail: "Sort screenshots and other categories", icon: "rectangle.dashed", tint: .mint)
             }
         }
     }
 
     private var privacyNote: some View {
-        Label("Deine Bilder bleiben auf deinem Mac. Löschvorschläge werden immer von dir geprüft.", systemImage: "hand.raised")
+        Label("Your photos stay on your Mac. You review every cleanup suggestion.", systemImage: "hand.raised")
             .font(.callout)
             .foregroundStyle(.secondary)
             .padding(16)
@@ -143,10 +143,10 @@ private enum DashboardSection: String, CaseIterable, Identifiable {
     var id: String { rawValue }
     var title: String {
         switch self {
-        case .overview: "Übersicht"
-        case .review: "Prüfen"
-        case .groups: "Gruppen"
-        case .settings: "Einstellungen"
+        case .overview: "Overview"
+        case .review: "Review"
+        case .groups: "Groups"
+        case .settings: "Settings"
         }
     }
     var icon: String {

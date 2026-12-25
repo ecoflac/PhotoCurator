@@ -2,18 +2,24 @@ name: macOS CI
 
 on:
   push:
+    branches: [main, develop]
   pull_request:
+    branches: [main, develop]
 
 permissions:
   contents: read
 
 jobs:
   build-and-test:
-    runs-on: macos-15
+    runs-on: macos-latest
     steps:
       - uses: actions/checkout@v4
       - name: Show toolchain
         run: swift --version
+      - name: Show Xcode selection
+        run: xcode-select -p
+      - name: Resolve packages
+        run: swift package resolve
       - name: Build
         run: swift build
       - name: Test
