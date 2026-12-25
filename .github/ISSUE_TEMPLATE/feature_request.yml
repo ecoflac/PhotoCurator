@@ -1,0 +1,23 @@
+name: Funktionsvorschlag
+description: Eine Verbesserung oder neue Funktion vorschlagen
+title: "[Vorschlag]: "
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Welches Problem soll gelöst werden?
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: Gewünschtes Verhalten
+    validations:
+      required: true
+  - type: checkboxes
+    id: principles
+    attributes:
+      label: Projektprinzipien
+      options:
+        - label: Der Vorschlag benötigt keine Cloud-Analyse und löst keine automatische Löschung aus.

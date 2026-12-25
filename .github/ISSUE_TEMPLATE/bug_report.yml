@@ -1,0 +1,29 @@
+name: Fehler melden
+description: Einen reproduzierbaren Fehler melden
+title: "[Fehler]: "
+labels: [bug]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: Was ist passiert?
+      description: Bitte keine privaten Fotos oder Mediathekdateien anhängen.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Schritte zur Reproduktion
+      placeholder: "1. ..."
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: PhotoCurator-Version oder Commit
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: macOS- und Swift-Version
