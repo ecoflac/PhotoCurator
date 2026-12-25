@@ -5,10 +5,10 @@ These instructions apply to the entire repository unless a more specific `AGENTS
 ## Required reading order
 
 1. Read `README.md` for the project purpose and non-negotiable principles.
-2. Read `docs/PRODUCT.md` to understand supported scope and planned behavior.
-3. Read `docs/ARCHITECTURE.md` before changing boundaries, data flow, persistence, or Photos access.
-4. Read `docs/DEVELOPMENT.md` for commands, branch rules, and validation expectations.
-5. Inspect nearby source files and relevant tests before editing.
+2. Read `docs/ARCHITECTURE.md` before changing boundaries, data flow, persistence, or Photos access.
+3. Inspect nearby source files and relevant tests before editing.
+4. Read `docs/PRODUCT.md` to understand supported scope and planned behavior.
+5. Read `docs/DEVELOPMENT.md` for commands, branch rules, and validation expectations.
 
 Do not assume a feature is implemented because it appears in the product roadmap or dashboard. The current app does not access Apple Photos.
 
